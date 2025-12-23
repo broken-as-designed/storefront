@@ -1,6 +1,6 @@
 # Transfer Script
 
-$targetIp = "<YOUR_SERVER_IP>"
+$targetIp = ""
 $imageName = "storefront-v2:latest"
 $fileName = "storefront-v2.tar"
 
