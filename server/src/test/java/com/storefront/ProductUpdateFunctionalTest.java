@@ -74,7 +74,7 @@ public class ProductUpdateFunctionalTest {
         Product updated = productRepository.findById(product.getId()).orElseThrow();
         assert updated.getName().equals("Updated Name");
         assert updated.getBasePrice().doubleValue() == 120.0;
-        assert updated.getAttributes().get("author").equals("New Author");
+        assert ((com.storefront.model.attributes.BookAttributes) updated.getAttributes()).getAuthor().equals("New Author");
     }
 
     @Test
@@ -189,8 +189,8 @@ public class ProductUpdateFunctionalTest {
                 .andExpect(status().isOk());
 
         Product updated = productRepository.findById(product.getId()).orElseThrow();
-        assert updated.getAttributes().get("author").equals("Test Author");
-        assert updated.getAttributes().get("publisher").equals("Test Publisher");
+        assert ((com.storefront.model.attributes.BookAttributes) updated.getAttributes()).getAuthor().equals("Test Author");
+        assert ((com.storefront.model.attributes.BookAttributes) updated.getAttributes()).getPublisher().equals("Test Publisher");
     }
 
     private Product createProduct(String sku, String name, double price, String type) throws Exception {
