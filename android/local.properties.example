@@ -1,0 +1,6 @@
+## Local Android Configuration (Do NOT commit your actual local.properties to git)
+# Specify your Android SDK directory:
+sdk.dir=/path/to/Android/Sdk
+
+# Specify your custom backend server URL (optional, defaults to http://10.0.2.2:8080 if omitted):
+STOREFRONT_BASE_URL=http://10.0.2.2:8080
