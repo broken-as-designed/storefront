@@ -12,7 +12,7 @@
 	<artifactId>storefront-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>storefront-server</name>
-	<description>StoreFront Backend Service</description>
+	<description>StoreFront v2 Backend Service — Multi-tenant Spring Boot API for Master/Virtual Store inventory, POS orders, bundle sales, reconciliation, and JWT/RBAC security.</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>

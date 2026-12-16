@@ -2,6 +2,18 @@
   "name": "web",
   "private": true,
   "version": "0.0.0",
+  "description": "StoreFront v2 Admin Dashboard — React and Vite web interface for multi-tenant Master Store and Virtual Store inventory, bundle, order, and user management.",
+  "keywords": [
+    "storefront",
+    "retail-management",
+    "inventory-management",
+    "point-of-sale",
+    "pos",
+    "multi-tenant",
+    "react",
+    "vite",
+    "admin-dashboard"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
