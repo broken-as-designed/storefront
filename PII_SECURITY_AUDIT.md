@@ -1,7 +1,7 @@
 # PII & Security Exposure Audit Report
 **Project:** StoreFront-v2  
 **Date:** 2026-09-26  
-**Status:** Action Required  
+**Status:** Partially Remediated (Critical & High items addressed)  
 
 ---
 
@@ -17,15 +17,15 @@ Several critical security vulnerabilities and data leakage pathways were identif
 
 | ID | Finding | Category | Severity | File / Location |
 | :--- | :--- | :--- | :--- | :--- |
-| **SEC-01** | Plaintext Passwords & BCrypt Hashes Dumped to Console | Logging & Monitoring | **CRITICAL** | `server/src/main/java/com/storefront/service/AuthService.java:51-66` |
-| **SEC-02** | Active JWT Auth Tokens & User Objects Printed to Logs | Logging & Monitoring | **CRITICAL** | `server/src/main/java/com/storefront/controller/AuthController.java:33-53` |
-| **SEC-03** | Publicly Accessible H2 Database Console (`permitAll`) | Authentication & DB | **CRITICAL** | `server/src/main/java/com/storefront/config/SecurityConfig.java:37`, `application.properties:10` |
-| **SEC-04** | Cleartext HTTP Traffic Enabled on Android Client | Network Security | **HIGH** | `android/app/src/main/AndroidManifest.xml:13` |
-| **SEC-05** | Overly Permissive CORS with Allowed Credentials (`*`) | Network & API | **HIGH** | `server/src/main/java/com/storefront/config/SecurityConfig.java:76-80` |
-| **SEC-06** | Full Customer Phone Numbers & Names Exposed in APIs | Data Minimization | **MEDIUM** | `server/src/main/java/com/storefront/service/OrderService.java:145-169`, `CustomerOrder.java:30-32` |
-| **SEC-07** | Insecure SharedPreferences & Android Cloud Backup Enabled | Storage Security | **MEDIUM** | `android/app/src/main/java/com/storefront/app/ConfigManager.kt:7-46`, `AndroidManifest.xml:8` |
-| **SEC-08** | Plaintext JWT Tokens Stored in Web `localStorage` | Client Security | **MEDIUM** | `web/src/services/api.js:35-38` |
-| **SEC-09** | Default Superadmin Password Seeded on Startup | Configuration | **LOW** | `server/src/main/java/com/storefront/config/DataInitializer.java:23-25` |
+| **SEC-01** | Plaintext Passwords & BCrypt Hashes Dumped to Console | Logging & Monitoring | **CRITICAL** | `AuthService.java` — **REMEDIATED** (removed debug `System.out.println` statements) |
+| **SEC-02** | Active JWT Auth Tokens & User Objects Printed to Logs | Logging & Monitoring | **CRITICAL** | `AuthController.java`, `JwtAuthenticationFilter.java` — **REMEDIATED** (removed token/response logging) |
+| **SEC-03** | Publicly Accessible H2 Database Console (`permitAll`) | Authentication & DB | **CRITICAL** | `SecurityConfig.java`, `application.properties` — **REMEDIATED** (disabled by default via `SPRING_H2_CONSOLE_ENABLED:false`, restricted to `ROLE_SUPER_ADMIN`, `frameOptions.sameOrigin()`) |
+| **SEC-04** | Cleartext HTTP Traffic Enabled on Android Client | Network Security | **HIGH** | `AndroidManifest.xml`, `network_security_config.xml` — **REMEDIATED** (`usesCleartextTraffic="false"` globally; loopback/emulator only in XML config) |
+| **SEC-05** | Overly Permissive CORS with Allowed Credentials (`*`) | Network & API | **HIGH** | `SecurityConfig.java`, `application.properties` — **REMEDIATED** (configurable `app.cors.allowed-origins` whitelist instead of `*`) |
+| **SEC-06** | Full Customer Phone Numbers & Names Exposed in APIs | Data Minimization | **MEDIUM** | `OrderService.java`, `CustomerOrder.java` (store-scoped RBAC enforced; phone retained for POS/order search) |
+| **SEC-07** | Insecure SharedPreferences & Android Cloud Backup Enabled | Storage Security | **MEDIUM** | `AndroidManifest.xml` — **PARTIALLY REMEDIATED** (`allowBackup="false"` set; `ConfigManager.kt` still uses `MODE_PRIVATE`) |
+| **SEC-08** | Plaintext JWT Tokens Stored in Web `localStorage` | Client Security | **MEDIUM** | `web/src/services/api.js` (open — consider HttpOnly cookies for high-security deployments) |
+| **SEC-09** | Default Superadmin Password Seeded on Startup | Configuration | **LOW** | `DataInitializer.java` — **REMEDIATED** (supports `STOREFRONT_ADMIN_USERNAME` / `STOREFRONT_ADMIN_PASSWORD` env vars with dev warning) |
 
 ---
 

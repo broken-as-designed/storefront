@@ -3,6 +3,8 @@ package com.storefront.controller;
 import com.storefront.model.AppUser;
 import com.storefront.model.Role;
 import com.storefront.service.AuthService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +13,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
+
+    private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
     private final AuthService authService;
 
@@ -30,16 +34,12 @@ public class AuthController {
         try {
             return authService.login(username, password)
                     .map(u -> {
-                        System.out.println("=== CONTROLLER DEBUG ===");
-                        System.out.println("Login successful, generating token...");
                         String token = authService.generateToken(u);
-                        System.out.println("Token generated: " + token);
 
                         // Get list of store IDs
                         java.util.List<Long> storeIds = u.getStores().stream()
                                 .map(com.storefront.model.Store::getId)
                                 .collect(java.util.stream.Collectors.toList());
-                        System.out.println("Store IDs: " + storeIds);
 
                         // Use HashMap instead of Map.of() because Map.of() doesn't accept null values
                         java.util.HashMap<String, Object> response = new java.util.HashMap<>();
@@ -48,17 +48,11 @@ public class AuthController {
                         response.put("userId", u.getId());
                         response.put("storeIds", storeIds);
 
-                        System.out.println("Returning response: " + response);
-                        System.out.println("========================");
                         return ResponseEntity.ok(response);
                     })
                     .orElse(ResponseEntity.status(401).body(errorResponse));
         } catch (Exception e) {
-            System.err.println("=== LOGIN ERROR ===");
-            System.err.println("Exception during login: " + e.getClass().getName());
-            System.err.println("Message: " + e.getMessage());
-            e.printStackTrace();
-            System.err.println("===================");
+            logger.warn("Login error ({}): {}", e.getClass().getSimpleName(), e.getMessage());
             return ResponseEntity.status(401).body(errorResponse);
         }
     }

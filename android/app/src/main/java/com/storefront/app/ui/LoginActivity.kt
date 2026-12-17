@@ -229,7 +229,7 @@ class LoginActivity : ComponentActivity() {
                     Toast.makeText(this@LoginActivity, "Login Failed: Invalid credentials", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("LoginActivity", "Login failed", e)
                 Toast.makeText(this@LoginActivity, "Login Error: ${e.message}", Toast.LENGTH_LONG).show()
             } finally {
                 onComplete()

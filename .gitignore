@@ -67,6 +67,12 @@ out/
 *.log
 logs/
 app.log
+build_log.txt
+compile_log.txt
+test_output*.txt
+
+# Local environment dumps
+*windows_env*
 
 # Temporary files
 *.tmp

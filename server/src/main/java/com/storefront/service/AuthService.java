@@ -4,12 +4,16 @@ import com.storefront.model.AppUser;
 import com.storefront.model.Role;
 import com.storefront.repository.AppUserRepository;
 import com.storefront.security.JwtTokenProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
 public class AuthService {
+
+    private static final Logger logger = LoggerFactory.getLogger(AuthService.class);
 
     private final AppUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -46,24 +50,17 @@ public class AuthService {
     }
 
     public Optional<AppUser> login(String username, String password) {
-        // Manual password verification instead of AuthenticationManager
-        // AuthenticationManager was not working correctly in production
-        System.out.println("=== LOGIN DEBUG ===");
-        System.out.println("Attempting login for username: " + username);
-
         Optional<AppUser> userOpt = userRepository.findByUsername(username);
         if (userOpt.isEmpty()) {
-            System.out.println("User NOT found in database!");
+            logger.debug("Authentication failed: user not found");
             return Optional.empty();
         }
 
         AppUser user = userOpt.get();
-        System.out.println("User found! Stored hash: " + user.getPasswordHash());
-        System.out.println("Input password: " + password);
-
         boolean matches = passwordEncoder.matches(password, user.getPasswordHash());
-        System.out.println("Password matches: " + matches);
-        System.out.println("===================");
+        if (!matches) {
+            logger.debug("Authentication failed: invalid credentials");
+        }
 
         return matches ? Optional.of(user) : Optional.empty();
     }
